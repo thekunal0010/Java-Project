@@ -77,15 +77,20 @@ public class Event extends AbstractEvent implements Manageable, Notifiable {
         // Topic 8: String operations - split, trim
         String[] parts = csv.split(",");
         if (parts.length < 8) return null;
-        Event e = new Event();
-        e.setEventId(parts[0].trim());
-        e.setEventName(parts[1].trim());
-        e.setEventDate(parts[2].trim());
-        e.setVenue(parts[3].trim());
-        e.setCapacity(Integer.parseInt(parts[4].trim()));
-        e.setStatus(parts[5].trim());
-        e.setOrganizerEmail(parts[6].trim());
-        e.setEventType(parts[7].trim());
-        return e;
+        try {
+            Event e = new Event();
+            e.setEventId(parts[0].trim());
+            e.setEventName(parts[1].trim());
+            e.setEventDate(parts[2].trim());
+            e.setVenue(parts[3].trim());
+            e.setCapacity(Integer.parseInt(parts[4].trim()));
+            e.setStatus(parts[5].trim());
+            e.setOrganizerEmail(parts[6].trim());
+            e.setEventType(parts[7].trim());
+            return e;
+        } catch (NumberFormatException ex) {
+            // invalid capacity value in CSV data
+            return null;
+        }
     }
 }
