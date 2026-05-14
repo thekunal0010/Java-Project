@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="EventManagement" default="build" basedir=".">
+
+    <property name="src.dir" value="src"/>
+    <property name="web.dir" value="web"/>
+    <property name="build.dir" value="build"/>
+    <property name="dist.dir" value="dist"/>
+    <property name="war.name" value="EventManagement.war"/>
+
+    <!-- Update this path to your Tomcat installation -->
+    <property name="tomcat.home" value="${env.CATALINA_HOME}"/>
+    <property name="servlet.jar" value="${tomcat.home}/lib/servlet-api.jar"/>
+
+    <target name="clean">
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+    </target>
+
+    <target name="prepare">
+        <mkdir dir="${build.dir}/classes"/>
+        <mkdir dir="${dist.dir}"/>
+    </target>
+
+    <target name="compile" depends="prepare">
+        <javac srcdir="${src.dir}" destdir="${build.dir}/classes"
+               classpath="${servlet.jar}" includeantruntime="false" source="8" target="8">
+        </javac>
+    </target>
+
+    <target name="build" depends="compile">
+        <war destfile="${dist.dir}/${war.name}" webxml="${web.dir}/WEB-INF/web.xml">
+            <fileset dir="${web.dir}" excludes="WEB-INF/web.xml"/>
+            <classes dir="${build.dir}/classes"/>
+        </war>
+        <echo message="WAR created: ${dist.dir}/${war.name}"/>
+    </target>
+
+</project>
